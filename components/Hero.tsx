@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import FadeIn from "@/components/FadeIn";
 
 export default function Hero() {
   return (
     <section
-      className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden bg-[#0A0A0A]"
+      className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden bg-bg-primary pb-32"
       aria-label="Hero section"
     >
       {/* Ambient glow top */}
@@ -19,7 +20,7 @@ export default function Hero() {
       />
 
       {/* Portrait Image */}
-      <div className="relative z-10 mt-28 w-[340px] sm:w-[420px] lg:w-[480px]">
+      <FadeIn delay={0.1} duration={1} className="relative z-10 mt-28 w-[340px] sm:w-[420px] lg:w-[480px]">
         <div
           className="relative overflow-hidden"
           style={{ borderRadius: "0 0 220px 220px" }}
@@ -33,40 +34,34 @@ export default function Hero() {
             className="w-full h-[460px] object-cover object-top"
           />
         </div>
-      </div>
+      </FadeIn>
 
       {/* Hero Heading */}
       <div className="relative z-10 w-full text-center px-4 mt-10 lg:mt-12">
-        <h1 className="heading-hero">
-          Product Designer&nbsp;
-          <span className="text-white/40">|</span>
-          &nbsp;Experience
-          <br />
-          <span>&amp; Strategy</span>
-        </h1>
+        <FadeIn delay={0.3} duration={0.8}>
+          <h1 className="heading-hero">
+            Product Designer&nbsp;|&nbsp;Experience
+            <br />
+            <span>&amp; Strategy</span>
+          </h1>
+        </FadeIn>
 
         {/* Subtitle */}
-        <p className="mt-5 font-sans font-normal text-[#888888] text-base sm:text-lg tracking-wide max-w-md mx-auto">
-          Designing experiences, products and solutions.
-        </p>
+        <FadeIn delay={0.4} duration={0.8}>
+          <p className="mt-5 font-sans font-normal text-text-secondary text-base sm:text-lg tracking-wide max-w-md mx-auto">
+            Designing experiences, products and solutions.
+          </p>
+        </FadeIn>
 
-        {/* CTA Row */}
-        <div className="flex items-center justify-center gap-4 mt-8">
-          <Link href="/work" className="btn-primary">
-            View Work
-          </Link>
-          <Link href="/about" className="btn-outline">
-            About Me
-          </Link>
-        </div>
+
       </div>
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
-        <span className="font-sans text-[0.65rem] uppercase tracking-[0.2em] text-white">
+        <span className="font-sans text-[0.65rem] uppercase tracking-[0.2em] text-text-primary">
           Scroll
         </span>
-        <div className="w-px h-10 bg-gradient-to-b from-white to-transparent" />
+        <div className="w-px h-10 bg-gradient-to-b from-text-primary to-transparent" />
       </div>
     </section>
   );

@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useTheme } from "next-themes";
+import { Sun, Moon } from "lucide-react";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const { setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -58,7 +63,7 @@ export default function Navbar() {
         </Link>
 
         {/* Divider */}
-        <div className="h-4 w-px bg-white/10 hidden sm:block" />
+        <div className="h-4 w-px bg-black/10 dark:bg-white/10 hidden sm:block" />
 
         {/* Nav Links */}
         <div className="flex items-center gap-7">
@@ -70,10 +75,25 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* CTA Button */}
-        <Link href="/contact" className="btn-primary text-[0.72rem] hidden sm:block">
-          Let&apos;s Talk
-        </Link>
+        {/* CTA Button & Theme Toggle */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            className="w-9 h-9 rounded-full flex items-center justify-center border border-border-subtle text-text-secondary hover:text-accent hover:border-accent transition-colors"
+            aria-label="Toggle theme"
+          >
+            {mounted && resolvedTheme === "dark" ? (
+              <Sun className="w-4 h-4" />
+            ) : mounted ? (
+              <Moon className="w-4 h-4" />
+            ) : (
+              <div className="w-4 h-4" /> // placeholder to prevent layout shift
+            )}
+          </button>
+          <Link href="/contact" className="btn-primary text-[0.72rem] hidden sm:block">
+            Let&apos;s Talk
+          </Link>
+        </div>
       </nav>
     </header>
   );

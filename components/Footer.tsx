@@ -61,11 +61,11 @@ const marqueeText = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.07] bg-[#0A0A0A]">
+    <footer className="border-t border-border-subtle bg-bg-primary">
       {/* Big CTA Section */}
       <div className="section-container py-24 lg:py-32 text-center">
         <p className="label-accent mb-6">Project in mind?</p>
-        <h2 className="heading-section text-white mb-4">
+        <h2 className="heading-section text-text-primary mb-4">
           Let&apos;s make your
           <br />
           <span className="text-gradient-accent">Product shine</span>
@@ -79,13 +79,13 @@ export default function Footer() {
       </div>
 
       {/* Marquee Strip */}
-      <div className="border-y border-white/[0.07] py-4 overflow-hidden bg-[#0D0D0D]">
+      <div className="border-y border-border-subtle py-4 overflow-hidden bg-bg-secondary">
         <div className="marquee-track gap-8">
           {marqueeText.map((text, i) => (
             <span
               key={i}
               className={`font-sans text-sm font-medium whitespace-nowrap px-4 ${
-                text === "·" ? "text-accent" : "text-white/30"
+                text === "·" ? "text-accent" : "text-text-secondary opacity-50"
               }`}
             >
               {text}
@@ -96,7 +96,7 @@ export default function Footer() {
             <span
               key={`dup-${i}`}
               className={`font-sans text-sm font-medium whitespace-nowrap px-4 ${
-                text === "·" ? "text-accent" : "text-white/30"
+                text === "·" ? "text-accent" : "text-text-secondary opacity-50"
               }`}
             >
               {text}
@@ -109,9 +109,9 @@ export default function Footer() {
       <div className="section-container py-7">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Logo */}
-          <span className="font-signature text-xl text-accent/80">
+          <Link href="/" className="font-signature text-xl text-accent/80 hover:text-accent transition-colors">
             Bárbara Balduini
-          </span>
+          </Link>
 
           {/* Links */}
           <nav className="flex items-center gap-6">
@@ -119,7 +119,7 @@ export default function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="font-sans text-xs font-medium uppercase tracking-widest text-white/40 hover:text-white/80 transition-colors"
+                className="font-sans text-xs font-medium uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors"
               >
                 {link.label}
               </Link>
@@ -135,7 +135,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-white/30 transition-all duration-200"
+                className="w-8 h-8 rounded-full border border-border-subtle flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-text-primary transition-all duration-200"
               >
                 {social.icon}
               </a>
@@ -144,8 +144,8 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-white/[0.05] mt-6 pt-5 text-center">
-          <p className="font-sans text-xs text-white/25">
+        <div className="border-t border-border-subtle mt-6 pt-5 text-center">
+          <p className="font-sans text-xs text-text-secondary opacity-50">
             © {new Date().getFullYear()} Bárbara Balduini. All rights reserved.
           </p>
         </div>

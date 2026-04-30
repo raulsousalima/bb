@@ -41,13 +41,13 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="py-24 lg:py-32 bg-[#0A0A0A]" aria-label="My services">
+    <section className="py-24 lg:py-32 bg-bg-primary transition-colors duration-300" aria-label="My services">
       <div className="section-container">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14">
           <div>
             <p className="label-accent mb-3">What I do</p>
-            <h2 className="heading-section text-white">
+            <h2 className="heading-section text-text-primary">
               My Services
             </h2>
           </div>
@@ -69,16 +69,16 @@ export default function Services() {
                 <span className="label-accent text-lg font-bold" style={{ letterSpacing: "0.05em" }}>
                   {service.number}
                 </span>
-                <span className="text-white/20 group-hover:text-accent transition-colors duration-300">
+                <span className="text-text-secondary opacity-50 group-hover:text-accent transition-colors duration-300">
                   {service.icon}
                 </span>
               </div>
 
               {/* Divider */}
-              <div className="h-px w-full bg-white/[0.07]" />
+              <div className="h-px w-full bg-border-subtle" />
 
               {/* Title */}
-              <h3 className="heading-card text-white group-hover:text-accent transition-colors duration-300">
+              <h3 className="heading-card text-text-primary group-hover:text-accent transition-colors duration-300">
                 {service.title}
               </h3>
 
@@ -90,7 +90,7 @@ export default function Services() {
                 {service.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-sans text-[0.65rem] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full border border-white/10 text-white/40"
+                    className="font-sans text-[0.65rem] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full border border-border-subtle text-text-secondary"
                   >
                     {tag}
                   </span>

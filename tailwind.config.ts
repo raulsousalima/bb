@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -11,24 +12,24 @@ const config: Config = {
       colors: {
         // === Barbara Balduini Design Tokens ===
         bg: {
-          primary: "#0A0A0A",
-          secondary: "#111111",
-          card: "#141414",
-          nav: "rgba(15,15,15,0.85)",
+          primary: "rgb(var(--bg-primary) / <alpha-value>)",
+          secondary: "rgb(var(--bg-secondary) / <alpha-value>)",
+          card: "rgb(var(--bg-card) / <alpha-value>)",
+          nav: "rgb(var(--bg-nav) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "#D4C3A3",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
           dark: "#B8A888",
           light: "#E8DCC8",
         },
         text: {
-          primary: "#FFFFFF",
-          secondary: "#888888",
-          muted: "#555555",
+          primary: "rgb(var(--text-primary) / <alpha-value>)",
+          secondary: "rgb(var(--text-secondary) / <alpha-value>)",
+          muted: "rgb(var(--text-secondary) / <alpha-value>)",
         },
         border: {
-          subtle: "rgba(255,255,255,0.08)",
-          medium: "rgba(255,255,255,0.12)",
+          subtle: "rgb(var(--border-color) / 0.08)",
+          medium: "rgb(var(--border-color) / 0.12)",
         },
       },
       fontFamily: {

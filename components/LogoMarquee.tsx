@@ -70,7 +70,7 @@ const allLogos = [...logos, ...logos, ...logos];
 export default function LogoMarquee() {
   return (
     <section
-      className="py-12 border-y border-white/[0.06] overflow-hidden bg-[#0A0A0A]"
+      className="py-12 border-y border-border-subtle overflow-hidden bg-bg-primary"
       aria-label="Clients and brands"
     >
       {/* Label */}
@@ -81,17 +81,13 @@ export default function LogoMarquee() {
       {/* Marquee Track */}
       <div className="relative">
         {/* Left fade */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-          style={{ background: "linear-gradient(to right, #0A0A0A, transparent)" }}
-        />
+        <div className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none bg-gradient-to-r from-bg-primary to-transparent" />
         {/* Right fade */}
-        <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
-          style={{ background: "linear-gradient(to left, #0A0A0A, transparent)" }}
-        />
+        <div className="absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none bg-gradient-to-l from-bg-primary to-transparent" />
 
         <div className="flex overflow-hidden">
           <div
-            className="flex items-center gap-16 text-white/30 hover:text-white/40 transition-colors"
+            className="flex items-center gap-16 text-text-secondary opacity-50 hover:opacity-80 hover:text-text-primary transition-colors"
             style={{
               animation: "marquee 30s linear infinite",
               width: "max-content",
@@ -105,7 +101,7 @@ export default function LogoMarquee() {
               >
                 <span className="shrink-0">{logo.svg}</span>
                 {/* Dot separator */}
-                <span className="text-white/15 text-lg shrink-0">·</span>
+                <span className="text-text-secondary opacity-30 text-lg shrink-0">·</span>
               </div>
             ))}
           </div>
