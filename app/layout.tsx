@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Bárbara Balduini — Product Designer | Experience & Strategy",
+  description: "Designing experiences, products and solutions. Product Designer specializing in UX, Experience Design, and Digital Strategy.",
+  keywords: ["product designer", "UX design", "experience design", "digital strategy", "portfolio"],
+  authors: [{ name: "Bárbara Balduini" }],
+  openGraph: {
+    title: "Bárbara Balduini — Product Designer",
+    description: "Designing experiences, products and solutions.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="pt-BR" className="scroll-smooth">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Great+Vibes&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="bg-[#0A0A0A] text-white antialiased overflow-x-hidden">
+        {children}
+      </body>
+    </html>
+  );
+}

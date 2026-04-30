@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   ROOT & RESET
+   ============================================ */
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #111111;
+  --accent: #D4C3A3;
+  --text-primary: #FFFFFF;
+  --text-secondary: #888888;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  font-family: 'Syne', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   SELECTION STYLE
+   ============================================ */
+::selection {
+  background: rgba(212, 195, 163, 0.3);
+  color: #D4C3A3;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4C3A3;
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+@layer components {
+  .heading-hero {
+    @apply font-sans font-light uppercase tracking-tight;
+    font-size: clamp(2.5rem, 5vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #D4C3A3;
+  }
+
+  .heading-section {
+    @apply font-sans font-semibold uppercase tracking-tight;
+    font-size: clamp(1.8rem, 3.5vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .heading-card {
+    @apply font-sans font-semibold;
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  .text-body {
+    @apply font-sans font-normal;
+    font-size: clamp(0.9rem, 1.2vw, 1rem);
+    line-height: 1.7;
+    color: #888888;
+  }
+
+  .label-accent {
+    @apply font-sans font-medium uppercase tracking-widest;
+    font-size: 0.7rem;
+    color: #D4C3A3;
+    letter-spacing: 0.15em;
+  }
+
+  /* ============================================
+     NAVBAR
+     ============================================ */
+  .nav-pill {
+    background: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 9999px;
+  }
+
+  .nav-link {
+    @apply font-sans font-medium uppercase tracking-widest text-white/70 hover:text-white transition-colors duration-200;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  /* ============================================
+     BUTTONS
+     ============================================ */
+  .btn-primary {
+    @apply font-sans font-semibold uppercase tracking-wider;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    background: #D4C3A3;
+    color: #0A0A0A;
+    padding: 0.65rem 1.5rem;
+    border-radius: 9999px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .btn-primary:hover {
+    background: #C4B393;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply font-sans font-medium uppercase tracking-wider border;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    padding: 0.65rem 1.5rem;
+    border-radius: 9999px;
+    transition: all 0.25s ease;
+  }
+  .btn-outline:hover {
+    border-color: #D4C3A3;
+    color: #D4C3A3;
+    transform: translateY(-1px);
+  }
+
+  /* ============================================
+     CARDS
+     ============================================ */
+  .card-base {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .card-base:hover {
+    border-color: rgba(212, 195, 163, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* ============================================
+     MARQUEE CONTAINER
+     ============================================ */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  /* ============================================
+     SECTION CONTAINER
+     ============================================ */
+  .section-container {
+    @apply max-w-[1200px] mx-auto px-6 lg:px-12;
+  }
+
+  /* ============================================
+     DIVIDER
+     ============================================ */
+  .divider {
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  /* ============================================
+     GRADIENT EFFECTS
+     ============================================ */
+  .gradient-glow {
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(212, 195, 163, 0.08) 0%, transparent 70%);
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #D4C3A3 0%, #E8DCC8 50%, #B8A888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ============================================
+   KEYFRAMES (global — needed for marquee)
+   ============================================ */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(32px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* ============================================
+   CURSOR GLOW (optional premium feel)
+   ============================================ */
+.cursor-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 195, 163, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+}
